@@ -15,6 +15,13 @@
       "skillPath": "security/SKILL.md",
       "computedHash": "36e9710eaa13c61c00bec00a4902fdc6ed829e6de13127238ae57494e93c1d9d"
     },
+    "build-with-tinybase": {
+      "source": "tinyplex/tinybase",
+      "commit": "540cd40789a2745a6244ef42d29d83b144d5e6ae",
+      "sourceType": "github",
+      "skillPath": "skills/build-with-tinybase/SKILL.md",
+      "computedHash": "5e5389cc77cf8480e282135dd35b5dc6694d7547ed0e993dd25ffe035e8b78d4"
+    },
     "create-auth": {
       "source": "better-auth/skills",
       "commit": "20c9e88a5c007461a703f1c213572b073196113e",
