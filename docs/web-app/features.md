@@ -24,4 +24,4 @@
 ## Alpha 3
 
 - [x] auth
-- [ ] sync
+- [x] sync

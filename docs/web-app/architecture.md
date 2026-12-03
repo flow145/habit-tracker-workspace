@@ -9,6 +9,7 @@
 - PWA: vite-plugin-pwa with a web app manifest and service worker
 - based on my react-starter with code quality tools setup
 - habit data: TinyBase `MergeableStore` with IndexedDB persister
+- sync: TinyBase WebSocket synchronizer over `reconnecting-websocket`
 - device-local UI state: Zustand
 - router: Wouter
 - styling: CSS Modules
@@ -43,5 +44,11 @@
 - The UI waits for the initial load. Autosave starts only after a successful load, so unreadable stored data is never overwritten. If the load fails, the app keeps working in memory without persistence.
 - Save failures are reported but do not roll back the UI.
 - Zustand holds only device-local UI state.
+
+## Synchronization
+
+- Sync runs after a successful local load, while a User the server confirmed since launch is signed in. A failed Session check doesn't stop it.
+- The synchronizer is created on the socket's first open, because TinyBase gives up on a socket whose first attempt fails. After each reconnect it pulls remote changes, then pushes local ones.
+- On close code `1008` the app re-checks the Session and keeps reconnecting. A confirmed sign-out stops sync.
 
 See [ADR 0002](adr/0002-use-tinybase-mergeable-store-for-habit-data.md) for the reasoning behind this design.

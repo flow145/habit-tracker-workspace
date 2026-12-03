@@ -30,21 +30,19 @@ The backend provides:
 - Development logs OTPs. Staging uses Resend's shared test sender, which is limited to verified test recipients until a sending domain is configured. Production uses Resend with `RESEND_FROM_EMAIL` on a verified domain.
 - Configure `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in every runtime stage; use HTTPS for staging and production. Staging and production require `RESEND_API_KEY`; production also requires `RESEND_FROM_EMAIL`.
 - Better Auth deletes a User only from a fresh Session (`freshAge`, default 1 day). The `email-verification` OTP type is reserved for confirming User deletion: its email asks to confirm the deletion, and `emailVerification.autoSignInAfterVerification` makes verifying it create the fresh Session.
-- Alpha 1 deletion removes Better Auth records. When Alpha 2 adds remote habit data, User deletion must remove it too.
+- Deleting a User cascades to their `habit_data` row and closes their sync connections.
 
 ## Data ownership and storage
 
 - PostgreSQL is the remote persistent store.
-- TinyBase persists user data as tabular data in PostgreSQL. The backend does not define or maintain separate application tables for Habits and Entries.
-- Remote data belongs to an authenticated User.
+- Each User's TinyBase `MergeableStore` is one JSON row in `habit_data`, rewritten on every change. See [ADR 0001](adr/0001-store-synced-data-as-one-json-row-per-user.md).
 - Users must not be able to read or modify another User's data.
+- `pnpm db:migrate` runs Better Auth's migrations, then `src/db/migrations/*.sql` once each.
 
 ## Synchronization model
 
-- TinyBase is responsible for synchronization and merge behavior.
-- Use TinyBase mergeable stores and its CRDT/LWW semantics.
-- The client is assumed to use a TinyBase mergeable store.
-- Clients synchronize with the backend over a WebSocket connection provided by TinyBase.
-- Do not add custom conflict-resolution behavior initially.
-
-The exact TinyBase integration, WebSocket setup, persistence adapter, and remote data deletion behavior remain implementation-time research tasks.
+- TinyBase `MergeableStore`s merge with CRDT/LWW semantics; no custom conflict resolution.
+- A TinyBase `WsServer` on the Express port syncs each User on the path `sync/<userId>`.
+- Connections are authorized by `Origin` and the session cookie on connect only. See [ADR 0001](../adr/0001-authenticate-sync-websocket-with-session-cookie.md).
+- Clients may write only known `habits` and `entries` cells, and no Values.
+- The backend runs as a single instance, because each path's store lives in its memory.

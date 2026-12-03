@@ -29,6 +29,7 @@ This document defines observable behavior shared by the web app and backend. The
 
 - An authenticated User's Habits and completion history synchronize across their devices.
 - Synchronization starts after sign-up or sign-in.
+- If local data can't be loaded, synchronization doesn't start.
 - When both local and remote data exist, the app merges them.
 - The app remains usable offline and synchronizes local changes after reconnection.
 - For now, signing in as a different User on a device with existing local data also merges that data.
