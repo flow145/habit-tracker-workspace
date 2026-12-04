@@ -50,5 +50,6 @@
 - Sync runs after a successful local load, while a User the server confirmed since launch is signed in. A failed Session check doesn't stop it.
 - The synchronizer is created on the socket's first open, because TinyBase gives up on a socket whose first attempt fails. After each reconnect it pulls remote changes, then pushes local ones.
 - On close code `1008` the app re-checks the Session and keeps reconnecting. A confirmed sign-out stops sync.
+- Last sync updates on each message received, or sent while connected. It's stored in `localStorage` per User and cleared on sign-out.
 
 See [ADR 0002](adr/0002-use-tinybase-mergeable-store-for-habit-data.md) for the reasoning behind this design.

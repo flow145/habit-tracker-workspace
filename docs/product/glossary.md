@@ -40,3 +40,11 @@ An authenticated period of access for a User.
 
 **OTP**:
 A single-use code emailed to a person to sign up, sign in, or confirm User deletion. A valid OTP for an unknown email creates a User. User-facing copy calls it a code.
+
+**Sync status**:
+The synchronization state shown to a signed-in User:
+
+- `Connecting`: reaching the server
+- `Connected`: exchanging changes with the server
+- `Offline`: no network; changes sync after reconnection
+- `Error`: local data failed to load, so sync can't start
