@@ -27,7 +27,7 @@ The backend provides:
 ## Authentication
 
 - Better Auth provides email OTP sign-in and sessions. A valid OTP for an unknown email creates a User.
-- Development logs OTPs. Staging uses Resend's shared test sender, which is limited to verified test recipients until a sending domain is configured. Production uses Resend with `RESEND_FROM_EMAIL` on a verified domain.
+- Development logs OTPs. Staging and production send OTPs with Resend from `RESEND_FROM_EMAIL` on a verified sending subdomain.
 - Configure `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in every runtime stage; use HTTPS for staging and production. Staging and production require `RESEND_API_KEY`; production also requires `RESEND_FROM_EMAIL`.
 - Better Auth deletes a User only from a fresh Session (`freshAge`, default 1 day). The `email-verification` OTP type is reserved for confirming User deletion: its email asks to confirm the deletion, and `emailVerification.autoSignInAfterVerification` makes verifying it create the fresh Session.
 - Deleting a User cascades to their `habit_data` row and closes their sync connections.
