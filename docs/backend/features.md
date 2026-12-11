@@ -13,3 +13,4 @@
 - [x] authenticated TinyBase WebSocket synchronization
 - [x] persist synced Habit data in PostgreSQL
 - [x] remove synced data on User deletion
+- [x] per-email OTP resend cooldown

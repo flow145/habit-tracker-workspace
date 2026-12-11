@@ -9,6 +9,7 @@ This document defines observable behavior shared by the web app and backend. The
 - Signing out ends remote synchronization and leaves local habit data intact.
 - Deleting a User removes that identity and its remote habit data while leaving local data on the user's devices untouched.
 - Deleting a User requires a recent sign-in; otherwise the app emails an OTP to confirm the deletion.
+- Another OTP for the same email and purpose can be requested only after a cooldown, shown as seconds left on the resend button. A request during the cooldown sends nothing and goes to code entry. Using the code ends the cooldown.
 
 ## Authentication state on a device
 

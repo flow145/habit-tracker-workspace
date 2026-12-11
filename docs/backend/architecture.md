@@ -31,6 +31,7 @@ The backend provides:
 - Configure `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in every runtime stage; use HTTPS for staging and production. Staging and production require `RESEND_API_KEY`; production also requires `RESEND_FROM_EMAIL`.
 - Better Auth deletes a User only from a fresh Session (`freshAge`, default 1 day). The `email-verification` OTP type is reserved for confirming User deletion: its email asks to confirm the deletion, and `emailVerification.autoSignInAfterVerification` makes verifying it create the fresh Session.
 - Deleting a User cascades to their `habit_data` row and closes their sync connections.
+- Every OTP request starts the resend cooldown, even for an email without a User; otherwise the cooldown would reveal which emails are registered. A failed send clears it in `sendVerificationOTP`, because Better Auth skips after hooks for errors that aren't `APIError`s.
 
 ## Data ownership and storage
 

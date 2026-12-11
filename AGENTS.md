@@ -26,6 +26,8 @@ Implementation docs per repository:
 
 Read the sources relevant to the task. For a change spanning both implementations, read both architecture docs and the sync contract before proposing or changing behavior.
 
+Write docs as a record of what the code can't tell: decisions, their reasons, constraints, and gotchas, each in a line or two.
+
 Keep product behavior in `docs/product/`, and stack and implementation details in the matching `docs/<repo>/`. Record a decision that constrains both implementations in `docs/adr/`. Record a decision for one implementation in `docs/<repo>/adr/`.
 
 ## Verification
